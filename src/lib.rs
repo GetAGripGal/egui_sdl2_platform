@@ -1,4 +1,4 @@
-//! An graphics-backend independant egui backend for sdl2
+//! An graphics-backend independent egui backend for sdl2
 pub mod conversions;
 pub mod platform;
 

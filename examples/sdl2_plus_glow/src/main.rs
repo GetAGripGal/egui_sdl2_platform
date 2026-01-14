@@ -41,7 +41,7 @@ async fn run() -> anyhow::Result<()> {
     let mut painter = egui_glow::Painter::new(Arc::new(gl), "", None, true).unwrap();
 
     // Create the egui + sdl2 platform
-    let mut platform = egui_sdl2_platform::Platform::new(window.size())?;
+    let mut platform = egui_sdl2_platform::Platform::new(window.size());
 
     // The clear color
     let mut color = [0.0, 0.0, 0.0, 1.0];

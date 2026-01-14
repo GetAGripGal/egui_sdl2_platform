@@ -60,7 +60,7 @@ async fn run() -> anyhow::Result<()> {
     surface.configure(&device, &surface_config);
 
     // Create the egui + sdl2 platform
-    let mut platform = egui_sdl2_platform::Platform::new(window.size())?;
+    let mut platform = egui_sdl2_platform::Platform::new(window.size());
     // Create the egui render pass
     let mut egui_pass = egui_wgpu_backend::RenderPass::new(&device, surface_format, 1);
 

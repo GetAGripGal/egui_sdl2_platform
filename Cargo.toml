@@ -3,7 +3,7 @@ name = "egui_sdl2_platform"
 version = "0.4.0"
 edition = "2021"
 license = "MIT"
-description = "A render-backend independant egui backend for sdl2"
+description = "A render-backend independent egui backend for sdl2"
 
 [workspace]
 members = ["examples/*"]

@@ -24,8 +24,8 @@ pub struct Platform {
 
 impl Platform {
     /// Construct a new [`Platform`]
-    pub fn new(screen_size: (u32, u32)) -> anyhow::Result<Self> {
-        Ok(Self {
+    pub fn new(screen_size: (u32, u32)) -> Self {
+        Self {
             cursor: Cursor::from_system(SystemCursor::Arrow)
                 .map_err(|e| log::warn!("Failed to get cursor from systems cursor: {}", e))
                 .ok(),
@@ -43,7 +43,7 @@ impl Platform {
             },
             modifiers: Modifiers::default(),
             egui_ctx: egui::Context::default(),
-        })
+        }
     }
 
     /// Handle a sdl2 event
@@ -262,10 +262,9 @@ impl Platform {
         for cmd in &output.platform_output.commands {
             match cmd {
                 egui::OutputCommand::CopyText(text) => {
-                    video
-                        .clipboard()
-                        .set_clipboard_text(&text)
-                        .map_err(|e| anyhow::anyhow!("Failed to assign text to clipboard: {}", e))?;
+                    video.clipboard().set_clipboard_text(text).map_err(|e| {
+                        anyhow::anyhow!("Failed to assign text to clipboard: {}", e)
+                    })?;
                 }
                 egui::OutputCommand::CopyImage(_) | egui::OutputCommand::OpenUrl(_) => {
                     // TODO: Handle CopyImage and OpenUrl commands
